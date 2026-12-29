@@ -1,5 +1,6 @@
 const express = require('express');
 const mongoose = require('mongoose');
+const courseRouter = require('./routes/courseRouter');
 
 const app = express();
 const PORT = 3000;
@@ -17,6 +18,21 @@ const databaseConnect = async () => {
 };
 
 app.use(express.json()); // without this req.body is undefined
+app.use('/courses', courseRouter);
+
+// express 5 sends any error thrown in the async routes here
+app.use((err, req, res, next) => {
+    // user ba3at 7aga 8alat (missing field, wrong type, or an id that isn't a mongodb id)
+    if (err.name === 'ValidationError' || err.name === 'CastError') {
+        return res.status(400).json({ message: err.message });
+    }
+    // broken json in the body already comes with its own status (400)
+    if (err.status) {
+        return res.status(err.status).json({ message: err.message });
+    }
+    console.log(err);
+    res.status(500).json({ message: 'Something went wrong' });
+});
 
 databaseConnect();
 
