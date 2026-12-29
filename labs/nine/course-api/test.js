@@ -1,5 +1,5 @@
 // tests all the endpoints with sample data, run the server first then: npm test
-const URL = 'http://localhost:3000/courses';
+const URL = `http://localhost:${process.env.PORT || 5000}/courses`;
 
 const sampleCourses = [
     { title: 'Express for Beginners', description: 'Build your first API', instructor: 'Omar Ayman', price: 200, category: 'Web Development' },
