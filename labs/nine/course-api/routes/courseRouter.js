@@ -28,16 +28,16 @@ router.post('/', async (req, res) => {
 // PUT /courses/:id
 router.put('/:id', async (req, res) => {
     // updateOne doesn't check the schema rules unless we tell it to
-    const result = await Courses.updateOne(
+    await Courses.updateOne(
         { _id: req.params.id },
         { $set: req.body || {} },
         { runValidators: true }
     );
-    if (result.matchedCount === 0) {
-        return res.status(404).json({ message: 'Course not found' });
-    }
     // updateOne doesn't return the course itself so we get it again
     const course = await Courses.findById(req.params.id);
+    if (!course) {
+        return res.status(404).json({ message: 'Course not found' });
+    }
     res.json(course);
 });
 
