@@ -1,4 +1,4 @@
-// tests all the endpoints with sample data, run the server first then: npm test
+// tests all the endpoints with sample data, run the server first then: npm run test:endpoints
 const URL = `http://localhost:${process.env.PORT || 5000}/courses`;
 
 const sampleCourses = [
