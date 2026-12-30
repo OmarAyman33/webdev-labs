@@ -6,7 +6,7 @@ const app = express();
 app.use(express.json()); // without this req.body is undefined
 app.use('/courses', courseRouter);
 
-// used by the CI test to check that the app works
+// used by the CI test to check that the app works.
 app.get('/api/health', (req, res) => {
     res.json({ status: 'ok' });
 });
